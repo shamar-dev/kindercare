@@ -595,7 +595,7 @@
       var p = c.perfil || {};
       var statusCls = c.status || 'pendente';
       var foto = p.fotoUrl ? '<img src="' + p.fotoUrl + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : '🧑‍⚕️';
-      var fmtData = function(iso) { if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); };
+      var fmtData = function(iso) { if (!iso) return '—'; var ms = iso.seconds ? iso.seconds * 1000 : new Date(iso).getTime(); var d = new Date(ms); if (isNaN(d)) return '—'; return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); };
       var datasC = '<div style="font-size:10px;color:#bbb;margin-top:2px;">📅 ' + fmtData(c.criadoEm) + ' · 🕐 ' + fmtData(c.ultimoAcesso) + (c.atualizadoEm ? ' · ✏️ ' + fmtData(c.atualizadoEm) : '') + '</div>';
 
       var docTag = function(url, tipo, label) {
@@ -658,7 +658,7 @@
     el.innerHTML = lista.map(function(f) {
       var p = f.perfil || {};
       var statusCls = f.status || 'pendente';
-      var fmtData = function(iso) { if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); };
+      var fmtData = function(iso) { if (!iso) return '—'; var ms = iso.seconds ? iso.seconds * 1000 : new Date(iso).getTime(); var d = new Date(ms); if (isNaN(d)) return '—'; return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); };
       var datasF = '<div style="font-size:10px;color:#bbb;margin-top:2px;">📅 ' + fmtData(f.criadoEm) + ' · 🕐 ' + fmtData(f.ultimoAcesso) + (f.atualizadoEm ? ' · ✏️ ' + fmtData(f.atualizadoEm) : '') + '</div>';
 
       var cidadeTagF = p.cidade ? ' <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:#eef3e8;color:#3a4e2a;">📍 ' + escapeHtml(p.cidade) + '</span>' : '';
