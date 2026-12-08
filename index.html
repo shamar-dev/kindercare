@@ -360,6 +360,118 @@
       line-height: 1.7;
     }
 
+    /* PRÉVIA DE CUIDADORAS */
+    .previa {
+      padding: 80px 24px;
+      background: white;
+      text-align: center;
+    }
+
+    .previa h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #3a4e2a;
+      margin-bottom: 10px;
+    }
+
+    .previa .subtitulo {
+      font-size: 16px;
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 48px;
+    }
+
+    .previa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      max-width: 980px;
+      margin: 0 auto 40px;
+    }
+
+    .previa-card {
+      background: #f9f8f5;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: left;
+      border: 1.5px solid #ede9df;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .previa-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .previa-avatar {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #c8d8a0, #a8c070);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+
+    .previa-card-nome {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d2d2d;
+      margin-bottom: 3px;
+    }
+
+    .previa-card-cidade {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .previa-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .previa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #eef3e8;
+      color: #3a4e2a;
+    }
+
+    .previa-card-exp {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .previa-aviso {
+      font-size: 12px;
+      color: #bbb;
+      margin-bottom: 28px;
+    }
+
+    .btn-previa {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #3a4e2a;
+      color: #c8d8a0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-previa:hover { opacity: 0.85; }
+
     /* DEPOIMENTO PLACEHOLDER */
     .quote-section {
       background: white;
@@ -506,6 +618,67 @@
     </div>
   </section>
 
+  <!-- PRÉVIA DE CUIDADORAS -->
+  <section class="previa">
+    <h2>Conheça o tipo de cuidadora que você vai encontrar</h2>
+    <p class="subtitulo">Perfis ilustrativos — cada cuidadora real é verificada antes de aparecer no seu painel.</p>
+
+    <div class="previa-grid">
+
+      <div class="previa-card">
+        <div class="previa-avatar">👩</div>
+        <div class="previa-card-nome">Ana C.</div>
+        <div class="previa-card-cidade">📍 São Paulo — Zona Sul</div>
+        <div class="previa-tags">
+          <span class="previa-tag">Mobilidade reduzida</span>
+          <span class="previa-tag">Alzheimer</span>
+          <span class="previa-tag">Período integral</span>
+        </div>
+        <div class="previa-card-exp">12 anos de experiência · Referências verificadas</div>
+      </div>
+
+      <div class="previa-card">
+        <div class="previa-avatar">👩‍🦱</div>
+        <div class="previa-card-nome">Maria T.</div>
+        <div class="previa-card-cidade">📍 São Paulo — Zona Norte</div>
+        <div class="previa-tags">
+          <span class="previa-tag">Pós-cirúrgico</span>
+          <span class="previa-tag">Diabetes</span>
+          <span class="previa-tag">Diurno</span>
+        </div>
+        <div class="previa-card-exp">7 anos de experiência · Antecedentes verificados</div>
+      </div>
+
+      <div class="previa-card">
+        <div class="previa-avatar">👩‍🦳</div>
+        <div class="previa-card-nome">Joana S.</div>
+        <div class="previa-card-cidade">📍 Guarulhos — SP</div>
+        <div class="previa-tags">
+          <span class="previa-tag">Independente ativo</span>
+          <span class="previa-tag">Companhia</span>
+          <span class="previa-tag">Flexível</span>
+        </div>
+        <div class="previa-card-exp">5 anos de experiência · Docs verificados</div>
+      </div>
+
+      <div class="previa-card">
+        <div class="previa-avatar">🧑‍⚕️</div>
+        <div class="previa-card-nome">Clara M.</div>
+        <div class="previa-card-cidade">📍 São Paulo — ABC</div>
+        <div class="previa-tags">
+          <span class="previa-tag">Acamado</span>
+          <span class="previa-tag">Sonda</span>
+          <span class="previa-tag">Noturno</span>
+        </div>
+        <div class="previa-card-exp">10 anos de experiência · Referências verificadas</div>
+      </div>
+
+    </div>
+
+    <p class="previa-aviso">Perfis ilustrativos. Os perfis reais são acessados após o cadastro gratuito.</p>
+    <a href="./app/login-familia.html" class="btn-previa">Ver cuidadoras disponíveis →</a>
+  </section>
+
   <!-- QUOTE -->
   <section class="quote-section">
     <div class="quote">
@@ -529,7 +702,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.step, .numero-item').forEach(function(el) {
+    document.querySelectorAll('.step, .numero-item, .previa-card').forEach(function(el) {
       observer.observe(el);
     });
 
