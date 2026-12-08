@@ -152,7 +152,7 @@
 </header>
 
 <!-- LOGIN -->
-<div id="tela-login" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+<div id="tela-login" style="display:none;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
   <div style="background:white;border-radius:16px;padding:40px 36px;width:100%;max-width:380px;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     <div style="font-size:13px;font-weight:700;color:#6b7c52;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Acesso restrito</div>
     <div style="font-size:20px;font-weight:700;color:#2d2d2d;margin-bottom:24px;">Painel de Match</div>
@@ -176,7 +176,7 @@
   </div>
 </div>
 
-<div class="loading" id="loading" style="display:none;">Carregando dados...</div>
+<div class="loading" id="loading" style="display:flex;">Carregando...</div>
 
 <div class="container" id="container">
 
@@ -289,7 +289,11 @@
 
   // ── AUTH ────────────────────────────────────────────
   onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
+    if (!user) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('tela-login').style.display = 'flex';
+      return;
+    }
     const adminSnap = await getDoc(doc(db, 'admins', user.uid));
     if (!adminSnap.exists()) {
       await signOut(auth);

@@ -643,7 +643,7 @@
             '</button>' : '') +
         '</div>' : '') +
         '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f5f5f5;" onclick="event.stopPropagation()">' +
-          '<textarea id="' + obsId + '" placeholder="📝 Observação interna..." onblur="salvarObs(\'cuidadores\',\'' + c.uid + '\',this.value)" style="width:100%;padding:7px 10px;border:1.5px solid #ece9e0;border-radius:8px;font-family:Nunito,sans-serif;font-size:12px;color:#555;resize:none;outline:none;background:#fffdf7;height:54px;line-height:1.5;">' + escapeHtml(c.observacaoAdmin) + '</textarea>' +
+          '<textarea id="' + obsId + '" placeholder="📝 Observação interna..." onblur="salvarObs(\'cuidadores\',\'' + c.uid + '\',this.value)" style="width:100%;padding:7px 10px;border:1.5px solid #ece9e0;border-radius:8px;font-family:Nunito,sans-serif;font-size:12px;color:#555;resize:vertical;outline:none;background:#fffdf7;height:54px;min-height:54px;line-height:1.5;">' + escapeHtml(c.observacaoAdmin) + '</textarea>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -697,7 +697,7 @@
             '</button>' : '') +
         '</div>' : '') +
         '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f5f5f5;" onclick="event.stopPropagation()">' +
-          '<textarea id="' + obsIdF + '" placeholder="📝 Observação interna..." onblur="salvarObs(\'familias\',\'' + f.uid + '\',this.value)" style="width:100%;padding:7px 10px;border:1.5px solid #ece9e0;border-radius:8px;font-family:Nunito,sans-serif;font-size:12px;color:#555;resize:none;outline:none;background:#fffdf7;height:54px;line-height:1.5;">' + escapeHtml(f.observacaoAdmin) + '</textarea>' +
+          '<textarea id="' + obsIdF + '" placeholder="📝 Observação interna..." onblur="salvarObs(\'familias\',\'' + f.uid + '\',this.value)" style="width:100%;padding:7px 10px;border:1.5px solid #ece9e0;border-radius:8px;font-family:Nunito,sans-serif;font-size:12px;color:#555;resize:vertical;outline:none;background:#fffdf7;height:54px;min-height:54px;line-height:1.5;">' + escapeHtml(f.observacaoAdmin) + '</textarea>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -750,10 +750,10 @@
   // ── INTERESSES ─────────────────────────────────────
   async function carregarBadgeInteresses() {
     try {
-      var snap = await getDocs(query(collection(db, 'interesses'), where('status', '==', 'pendente')));
+      var snapPend = await getDocs(query(collection(db, 'interesses'), where('status', '==', 'pendente')));
       var badge = document.getElementById('badge-interesses');
-      if (snap.size > 0) {
-        badge.textContent = snap.size;
+      if (snapPend.size > 0) {
+        badge.textContent = snapPend.size + ' pendente' + (snapPend.size !== 1 ? 's' : '');
         badge.style.display = 'inline';
       } else {
         badge.style.display = 'none';
@@ -1178,6 +1178,13 @@
   // ── MUDAR STATUS ───────────────────────────────────
   window.mudarStatus = async function(colecao, uid, selectEl) {
     var novoStatus = selectEl.value;
+    var statusLabel = { pendente: 'Pendente', analise: 'Em análise', aprovado: 'Aprovado', andamento: 'Aprovado para explorar', match: 'Match encontrado', suspenso: 'Suspenso' };
+    if (!confirm('Mudar status para "' + (statusLabel[novoStatus] || novoStatus) + '"?')) {
+      var lista = colecao === 'cuidadores' ? cuidadores : familias;
+      var item = lista.find(function(i) { return i.uid === uid; });
+      selectEl.value = (item && item.status) || 'pendente';
+      return;
+    }
     selectEl.className = 'status-select ' + novoStatus;
     try {
       await updateDoc(doc(db, colecao, uid), { status: novoStatus });
