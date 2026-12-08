@@ -472,6 +472,121 @@
 
     .btn-previa:hover { opacity: 0.85; }
 
+    /* DEPOIS DO CADASTRO */
+    .depois {
+      padding: 80px 24px;
+      background: white;
+      text-align: center;
+    }
+
+    .depois h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #3a4e2a;
+      margin-bottom: 10px;
+    }
+
+    .depois .subtitulo {
+      font-size: 16px;
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 56px;
+    }
+
+    .depois-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 600px;
+      margin: 0 auto 48px;
+      text-align: left;
+      position: relative;
+    }
+
+    .depois-steps::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 32px;
+      bottom: 32px;
+      width: 2px;
+      background: linear-gradient(180deg, #c8d8a0, #eef3e8);
+    }
+
+    .depois-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .depois-step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .depois-step-num {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: #3a4e2a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #c8d8a0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .depois-step-corpo h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d2d2d;
+      margin-bottom: 4px;
+      padding-top: 10px;
+    }
+
+    .depois-step-corpo p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    .depois-step-corpo .tempo {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7c52;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      padding-top: 10px;
+    }
+
+    .depois-cta {
+      display: inline-block;
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #c8d8a0, #a8c070);
+      color: #2d2d2d;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(168,192,112,0.35);
+    }
+
+    .depois-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(168,192,112,0.5);
+    }
+
     /* CONFIANÇA */
     .confianca {
       padding: 80px 24px;
@@ -787,6 +902,54 @@
     <a href="./app/login-familia.html" class="btn-previa">Ver cuidadoras disponíveis →</a>
   </section>
 
+  <!-- DEPOIS DO CADASTRO -->
+  <section class="depois">
+    <h2>O que acontece depois do cadastro?</h2>
+    <p class="subtitulo">Sem surpresas. Cada etapa tem um prazo e um próximo passo.</p>
+
+    <div class="depois-steps">
+
+      <div class="depois-step">
+        <div class="depois-step-num">1</div>
+        <div class="depois-step-corpo">
+          <div class="tempo">Na hora</div>
+          <h3>Você preenche o perfil do seu familiar</h3>
+          <p>Nome, idade, rotina, personalidade e necessidades de cuidado. Quanto mais detalhe, melhor o match. Leva cerca de 10 minutos.</p>
+        </div>
+      </div>
+
+      <div class="depois-step">
+        <div class="depois-step-num">2</div>
+        <div class="depois-step-corpo">
+          <div class="tempo">Em até 48 horas</div>
+          <h3>A equipe Kinder analisa o cadastro</h3>
+          <p>Uma pessoa revisa o perfil e confirma se há cuidadoras compatíveis disponíveis na sua região. Você recebe um e-mail com o resultado.</p>
+        </div>
+      </div>
+
+      <div class="depois-step">
+        <div class="depois-step-num">3</div>
+        <div class="depois-step-corpo">
+          <div class="tempo">Após aprovação</div>
+          <h3>Você vê as cuidadoras compatíveis</h3>
+          <p>Seu painel é liberado com as melhores combinações, ordenadas por percentual de compatibilidade. Você lê o perfil completo de cada uma.</p>
+        </div>
+      </div>
+
+      <div class="depois-step">
+        <div class="depois-step-num">4</div>
+        <div class="depois-step-corpo">
+          <div class="tempo">Quando quiser</div>
+          <h3>Você entra em contato diretamente</h3>
+          <p>Sem intermediação. Você demonstra interesse e a cuidadora recebe uma notificação. O contato acontece por WhatsApp ou pelo painel.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="./app/login-familia.html" class="depois-cta">Começar agora — é gratuito →</a>
+  </section>
+
   <!-- CONFIANÇA -->
   <section class="confianca">
     <h2>Por que confiar no Kinder?</h2>
@@ -858,7 +1021,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.step, .numero-item, .previa-card, .confianca-item').forEach(function(el) {
+    document.querySelectorAll('.step, .numero-item, .previa-card, .confianca-item, .depois-step').forEach(function(el) {
       observer.observe(el);
     });
 
