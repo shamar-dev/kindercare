@@ -472,6 +472,114 @@
 
     .btn-previa:hover { opacity: 0.85; }
 
+    /* CONFIANÇA */
+    .confianca {
+      padding: 80px 24px;
+      background: #f0f2ec;
+      text-align: center;
+    }
+
+    .confianca h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #3a4e2a;
+      margin-bottom: 10px;
+    }
+
+    .confianca .subtitulo {
+      font-size: 16px;
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 56px;
+    }
+
+    .confianca-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 980px;
+      margin: 0 auto 56px;
+    }
+
+    .confianca-item {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: left;
+      border: 1.5px solid #e8edd8;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .confianca-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .confianca-icone {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .confianca-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d2d2d;
+      margin-bottom: 8px;
+    }
+
+    .confianca-item p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    .cidades-bloco {
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .cidades-bloco h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #3a4e2a;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cidades-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .cidade-tag {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 20px;
+      background: #eef3e8;
+      color: #3a4e2a;
+      border: 1.5px solid #c8d8a0;
+    }
+
+    .confianca-contato {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 32px;
+    }
+
+    .confianca-contato a {
+      color: #3a4e2a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .confianca-contato a:hover { text-decoration: underline; }
+
     /* DEPOIMENTO PLACEHOLDER */
     .quote-section {
       background: white;
@@ -679,6 +787,54 @@
     <a href="./app/login-familia.html" class="btn-previa">Ver cuidadoras disponíveis →</a>
   </section>
 
+  <!-- CONFIANÇA -->
+  <section class="confianca">
+    <h2>Por que confiar no Kinder?</h2>
+    <p class="subtitulo">Transparência antes do cadastro.</p>
+
+    <div class="confianca-grid">
+
+      <div class="confianca-item">
+        <div class="confianca-icone">🛡️</div>
+        <h3>Verificação de documentos</h3>
+        <p>Toda cuidadora envia RG ou CNH (frente e verso) e certidão de antecedentes criminais antes de aparecer nos resultados. Documentos revisados manualmente pela equipe Kinder.</p>
+      </div>
+
+      <div class="confianca-item">
+        <div class="confianca-icone">🤝</div>
+        <h3>Match por compatibilidade</h3>
+        <p>O sistema cruza personalidade, rotina e necessidades do idoso com o perfil da cuidadora — não apenas disponibilidade. Você recebe sugestões ordenadas por percentual de compatibilidade.</p>
+      </div>
+
+      <div class="confianca-item">
+        <div class="confianca-icone">📋</div>
+        <h3>Análise antes de liberar</h3>
+        <p>Cada cadastro — de família e de cuidadora — passa por análise da equipe antes de ser liberado. Não é cadastro automático: há uma pessoa olhando.</p>
+      </div>
+
+      <div class="confianca-item">
+        <div class="confianca-icone">💚</div>
+        <h3>Gratuito para todos</h3>
+        <p>Sem mensalidade, sem taxa de contato. A plataforma é gratuita para famílias e cuidadoras nesta fase. O contato acontece diretamente, sem intermediação paga.</p>
+      </div>
+
+    </div>
+
+    <div class="cidades-bloco">
+      <h3>🗺️ Atendemos em</h3>
+      <div class="cidades-tags">
+        <span class="cidade-tag">São Paulo</span>
+        <span class="cidade-tag">Guarulhos</span>
+        <span class="cidade-tag">Santo André</span>
+        <span class="cidade-tag">Barueri</span>
+        <span class="cidade-tag">Diadema</span>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;font-size:14px;font-weight:700;color:#3a4e2a;">15 cuidadoras verificadas disponíveis</div>
+    <p class="confianca-contato">Dúvidas? Fale com a equipe: <a href="mailto:contato@kindercare.com.br">contato@kindercare.com.br</a></p>
+  </section>
+
   <!-- QUOTE -->
   <section class="quote-section">
     <div class="quote">
@@ -702,7 +858,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.step, .numero-item, .previa-card').forEach(function(el) {
+    document.querySelectorAll('.step, .numero-item, .previa-card, .confianca-item').forEach(function(el) {
       observer.observe(el);
     });
 
