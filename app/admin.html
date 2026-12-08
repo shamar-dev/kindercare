@@ -154,7 +154,7 @@
 </header>
 
 <!-- TELA DE LOGIN ADMIN -->
-<div id="tela-login" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+<div id="tela-login" style="display:none;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
   <div style="background:white;border-radius:16px;padding:40px 36px;width:100%;max-width:380px;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     <div style="font-size:13px;font-weight:700;color:#6b7c52;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Acesso restrito</div>
     <div style="font-size:20px;font-weight:700;color:#2d2d2d;margin-bottom:24px;">Painel Admin</div>
@@ -178,7 +178,7 @@
   </div>
 </div>
 
-<div class="loading" id="loading" style="display:none;">Carregando painel...</div>
+<div class="loading" id="loading" style="display:flex;">Carregando painel...</div>
 
 <div class="container" id="container">
 
@@ -349,6 +349,19 @@
   </div>
 </div>
 
+<!-- MODAL CONFIRMAÇÃO DE STATUS -->
+<div id="modal-confirma-status" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:16px;padding:28px 28px 20px;max-width:340px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.18);text-align:center;">
+    <div style="font-size:22px;margin-bottom:10px;">⚠️</div>
+    <div id="confirma-status-texto" style="font-size:15px;font-weight:700;color:#2d2d2d;margin-bottom:6px;"></div>
+    <div id="confirma-status-sub" style="font-size:12px;color:#aaa;margin-bottom:20px;"></div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button onclick="cancelarMudancaStatus()" style="padding:9px 20px;border:1.5px solid #e0e0e0;border-radius:8px;background:white;color:#555;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;cursor:pointer;">Cancelar</button>
+      <button id="confirma-status-btn-ok" style="padding:9px 20px;border:none;border-radius:8px;background:#3a4e2a;color:#c8d8a0;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;cursor:pointer;">Confirmar</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword, updateEmail, createUserWithEmailAndPassword }
@@ -393,7 +406,11 @@
 
   // ── AUTH ────────────────────────────────────────────
   onAuthStateChanged(auth, async (user) => {
-    if (!user) return; // aguarda login manual
+    if (!user) {
+      document.getElementById('loading').style.display   = 'none';
+      document.getElementById('tela-login').style.display = 'flex';
+      return;
+    }
 
     const adminSnap = await getDoc(doc(db, 'admins', user.uid));
     if (!adminSnap.exists()) {
@@ -1176,26 +1193,49 @@
   // ── RESTAURAR ──────────────────────────────────────
 
   // ── MUDAR STATUS ───────────────────────────────────
-  window.mudarStatus = async function(colecao, uid, selectEl) {
-    var novoStatus = selectEl.value;
-    var statusLabel = { pendente: 'Pendente', analise: 'Em análise', aprovado: 'Aprovado', andamento: 'Aprovado para explorar', match: 'Match encontrado', suspenso: 'Suspenso' };
-    if (!confirm('Mudar status para "' + (statusLabel[novoStatus] || novoStatus) + '"?')) {
-      var lista = colecao === 'cuidadores' ? cuidadores : familias;
-      var item = lista.find(function(i) { return i.uid === uid; });
-      selectEl.value = (item && item.status) || 'pendente';
-      return;
+  var _statusPendente = null; // {colecao, uid, selectEl, novoStatus, statusAnterior}
+
+  window.cancelarMudancaStatus = function() {
+    if (_statusPendente) {
+      _statusPendente.selectEl.value = _statusPendente.statusAnterior;
+      _statusPendente.selectEl.className = 'status-select ' + _statusPendente.statusAnterior;
     }
-    selectEl.className = 'status-select ' + novoStatus;
+    _statusPendente = null;
+    document.getElementById('modal-confirma-status').style.display = 'none';
+  };
+
+  window.confirmarMudancaStatus = async function() {
+    var p = _statusPendente;
+    _statusPendente = null;
+    document.getElementById('modal-confirma-status').style.display = 'none';
+    if (!p) return;
+    p.selectEl.className = 'status-select ' + p.novoStatus;
     try {
-      await updateDoc(doc(db, colecao, uid), { status: novoStatus });
-      // Atualiza local
-      var lista = colecao === 'cuidadores' ? cuidadores : familias;
-      var item  = lista.find(function(i) { return i.uid === uid; });
-      if (item) item.status = novoStatus;
+      await updateDoc(doc(db, p.colecao, p.uid), { status: p.novoStatus });
+      var lista = p.colecao === 'cuidadores' ? cuidadores : familias;
+      var item  = lista.find(function(i) { return i.uid === p.uid; });
+      if (item) item.status = p.novoStatus;
       atualizarResumo();
     } catch(e) {
+      p.selectEl.value = p.statusAnterior;
+      p.selectEl.className = 'status-select ' + p.statusAnterior;
       alert('Erro ao salvar status: ' + e.message);
     }
+  };
+
+  window.mudarStatus = function(colecao, uid, selectEl) {
+    var novoStatus = selectEl.value;
+    var lista = colecao === 'cuidadores' ? cuidadores : familias;
+    var item = lista.find(function(i) { return i.uid === uid; });
+    var statusAnterior = (item && item.status) || 'pendente';
+    var statusLabel = { pendente: 'Pendente', analise: 'Em análise', aprovado: 'Aprovado', andamento: 'Aprovado para explorar', match: 'Match encontrado', suspenso: 'Suspenso' };
+    _statusPendente = { colecao: colecao, uid: uid, selectEl: selectEl, novoStatus: novoStatus, statusAnterior: statusAnterior };
+    var nomeNovo = statusLabel[novoStatus] || novoStatus;
+    var nomeAnt  = statusLabel[statusAnterior] || statusAnterior;
+    document.getElementById('confirma-status-texto').textContent = 'Mudar para "' + nomeNovo + '"?';
+    document.getElementById('confirma-status-sub').textContent   = 'Status atual: ' + nomeAnt;
+    document.getElementById('confirma-status-btn-ok').onclick    = confirmarMudancaStatus;
+    document.getElementById('modal-confirma-status').style.display = 'flex';
   };
 
   window.mudarStatusDoc = async function(uid, tipo, selectEl) {
